@@ -512,20 +512,17 @@
       try { if (liff.openWindow) { e.preventDefault(); liff.openWindow({ url: url, external: true }); } } catch (x) {}
     } });
   }
-  function triviaCard(item, no, today) {
-    return h('article', { class: 'card' + (today ? ' sun' : '') },
-      h('span', { class: 'label', text: today ? '今日の1枚' : '雑学 ' + no }),
+  function triviaCard(item, no) {
+    return h('article', { class: 'card' },
+      h('span', { class: 'label', text: '雑学 ' + no }),
       h('h2', { text: item.title }),
       h('p', { text: item.body }),
       h('p', { class: 'try' }, h('b', { text: 'ためすなら' }), item.tryIt),
       h('p', { class: 'src' }, '出どころ：', outLink(item.src, item.url), item.src2 ? '／' : null, item.src2 ? outLink(item.src2, item.url2) : null));
   }
   function trivia() {
-    var day = Math.floor((Date.now() + 9 * 3600000) / 86400000); // 日本時間で日付が変わるごとに、先頭の1枚が入れ替わる
-    var first = day % TRIVIA.length;
     var nodes = [h('h1', { text: '目標の雑学' }), h('p', { class: 'lead', text: '目標について、研究で分かっていること。元の資料もたどれるよ。' })];
-    nodes.push(triviaCard(TRIVIA[first], first + 1, true));
-    TRIVIA.forEach(function (item, i) { if (i !== first) nodes.push(triviaCard(item, i + 1, false)); });
+    TRIVIA.forEach(function (item, i) { nodes.push(triviaCard(item, i + 1)); });
     nodes.push(h('p', { class: 'src', text: 'どれも「平均するとこうだった」という話。自分に当てはまるとは限らないので、気になったものだけ試してみてね。' }));
     return nodes;
   }
