@@ -58,6 +58,15 @@
   }
 
   // ── 起動 ──
+  // 左上の名前の横に、ロゴを置く（読み込めなければ文字だけ）
+  (function () {
+    var tag = document.querySelector('.tag');
+    if (!tag) return;
+    var img = h('img', { src: 'logo.png', alt: '', width: '40', height: '40' });
+    img.addEventListener('error', function () { img.remove(); });
+    tag.insertBefore(img, tag.firstChild);
+  })();
+
   async function boot() {
     if (!CONFIG.liffId || CONFIG.liffId.indexOf('ここに') === 0 || !CONFIG.apiUrl || CONFIG.apiUrl.indexOf('ここに') === 0) {
       return fatal('設定がまだ入っていません（config.js の liffId と apiUrl）。');
