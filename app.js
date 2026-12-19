@@ -105,7 +105,7 @@
 
   function render(keepScroll) {
     var d = S.data;
-    if (!d.linked) return show([unlinked()]);
+    if (!d.linked) return show([unlinked(), about(null)]);
     if (S.view === 'mine') return show(mine(), keepScroll);
     if (S.view === 'trend') return show(d.trend ? trend() : [soon('みんなの傾向', 'みんながどんな目標を立てているかを、名前を出さずにまとめるよ。')]);
     if (S.view === 'trivia') return show(trivia());
@@ -115,9 +115,21 @@
   function unlinked() {
     return h('div', { class: 'card' },
       h('h2', { text: 'まずは合言葉を送ってね' }),
-      h('p', { text: '律から届いた6けたの合言葉を、「みんなの目標」のトークに送ると使えるようになるよ。' }),
-      h('p', { class: 'muted', text: 'まだ届いていない人は、律から個別に連絡するので、少し待っててね。' }),
+      h('p', { text: '届いた6けたの合言葉を、「みんなの目標」のトークに送ると使えるようになるよ。' }),
+      h('p', { class: 'muted', text: 'まだ届いていない人は、個別に連絡するので少し待っててね。' }),
       h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', text: 'トークに戻る', onclick: closeWindow })));
+  }
+  // はじめての人への説明。合言葉がまだの人と、過去の記録がない人に見せる
+  function about(years) {
+    var page = function (file) { try { return new URL(file, location.href.split('?')[0]).href; } catch (e) { return file; } };
+    return h('div', { class: 'card about' },
+      h('h2', { text: 'みんなの目標って？' }),
+      h('p', { text: '年のはじめに目標を聞いて、1年後に「去年こう言ってたよ」と届ける、毎年恒例の企画。2015年から続いているよ。' }),
+      h('ul', null,
+        h('li', { text: (years ? years.next + '年の' : '来年の') + '目標を書く（1年後に、ここから届くよ）' }),
+        h('li', { text: '3年後の自分にタイムカプセルを預ける' + (years ? '（' + years.open + '年の元日に開封）' : '') }),
+        h('li', { text: 'みんなの傾向や、目標の雑学を見る' })),
+      h('p', { class: 'src' }, outLink('利用規約', page('terms.html')), '・', outLink('プライバシーポリシー', page('privacy.html'))));
   }
   function soon(title, text) {
     return h('div', { class: 'card' }, h('h2', { text: title }), h('p', { text: text }), h('p', { class: 'muted', text: 'ここは準備中。もう少し待っててね。' }));
@@ -160,6 +172,7 @@
       h('p', { class: 'lead', text: 'どこからでも、書けるところだけでOK。項目ごとに「保存」を押すと残るよ。' }),
       list,
     ];
+    if (!d.hasPast && !d.historyCount) nodes.splice(2, 0, about(y)); // はじめての人には、最初に企画の説明を見せる
     keys.forEach(function (k) { nodes.push(section(k)); });
     return nodes;
   }
@@ -441,7 +454,7 @@
         if (t.periods.length > 1 && c.pct != null && f && f.pct != null && (!best || c.pct - f.pct > best.diff)) best = { name: c.name, from: f.pct, to: c.pct, diff: c.pct - f.pct };
       });
       if (best && best.diff > 0) c2.appendChild(h('p', { class: 'note', text: 'いちばん増えたのは「' + best.name + '」。' + best.from + '% → ' + best.to + '%' }));
-      c2.appendChild(h('p', { class: 'src', text: '分野は、2023〜2025年は律がつけたもの、ほかの年はAIが文章を読んでつけたもの。ざっくりした目安として見てね。' }));
+      c2.appendChild(h('p', { class: 'src', text: '分野は、2023〜2025年は手作業でつけたもの、ほかの年はAIが文章を読んでつけたもの。ざっくりした目安として見てね。' }));
       nodes.push(c2);
     }
 
