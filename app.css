@@ -1,0 +1,139 @@
+/* みんなの目標：専用画面の見た目 */
+/* 机に貼ったステッカー帳。太い縁とずらした影のカードを、縦一列に並べる */
+:root{
+  --bg:#E8F4EC; --surface:#FFFFFF; --ink:#16241C; --muted:#4D5E54; --line:#C9DCD0;
+  --coral:#FF5A4E; --sun:#FFD23F; --sky:#5BB8F0; --edge:#16241C; --on-accent:#16241C; --dot:rgba(22,36,28,.35);
+  --display:"Dela Gothic One","Hiragino Sans","Yu Gothic",sans-serif;
+  --body:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#101A14; --surface:#1A2720; --ink:#ECF5EF; --muted:#A6B7AC; --line:#2C3D34;
+  --coral:#FF6F64; --sun:#F5C93A; --sky:#6CC3F5; --edge:#ECF5EF; --dot:rgba(236,245,239,.22); color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-behavior:smooth}
+.nb{display:inline-block}
+body{background-color:var(--bg);background-image:radial-gradient(var(--dot) .8px,transparent .8px);background-size:22px 22px;
+  color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%;
+  padding:env(safe-area-inset-top,0) max(16px,env(safe-area-inset-right,0px)) calc(48px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+p{margin:0}
+button{font:inherit;color:inherit}
+
+.top{visibility:visible;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px}
+.tag{background:var(--ink);color:var(--bg);font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px;letter-spacing:.08em}
+.who{font-size:13px;font-weight:700;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+h1{font-family:var(--display);font-weight:400;font-size:25px;line-height:1.4;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:400;font-size:19px;line-height:1.4;margin:0}
+.lead{color:var(--muted);font-weight:500;font-size:15px}
+.card{background:var(--surface);border:2.5px solid var(--edge);border-radius:20px;padding:18px;box-shadow:5px 5px 0 var(--edge);display:flex;flex-direction:column;gap:12px;min-width:0;scroll-margin-top:12px}
+.card.sun{background:var(--sun);color:var(--on-accent)}
+.card.sky{background:var(--sky);color:var(--on-accent)}
+.label{font-size:13px;font-weight:800;color:var(--coral);letter-spacing:.04em}
+.card.sun .label,.card.sky .label{color:var(--on-accent);opacity:.75}
+.words{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:500}
+.muted{color:var(--muted);font-size:14px}
+.card.sun .muted,.card.sky .muted{color:var(--on-accent);opacity:.8}
+.chip{align-self:flex-start;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;padding:3px 12px;border-radius:999px;overflow-wrap:anywhere}
+
+/* いま何が済んでいるかの一覧。押すとその項目まで動く */
+.status{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.status a{display:flex;align-items:center;justify-content:space-between;gap:6px;text-decoration:none;color:inherit;background:var(--surface);border:2px solid var(--edge);border-radius:12px;padding:8px 10px;font-size:13px;font-weight:800;line-height:1.3;min-width:0}
+.mark{flex:none;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;border:2px solid var(--edge);white-space:nowrap}
+.mark.done{background:var(--ink);color:var(--bg)}
+.mark.dirty{background:var(--sun);color:var(--on-accent)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card.sky .mark{border-color:var(--on-accent);color:var(--on-accent)}
+.card.sky .mark.done{background:var(--on-accent);color:var(--sky)}
+
+details.past{border:2px dashed var(--line);border-radius:14px;padding:10px 12px}
+details.past summary{font-weight:800;font-size:14px;cursor:pointer}
+details.past p{margin-top:8px}
+
+label.field{display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:15px}
+label.field small{font-weight:500;color:var(--muted);font-size:13px}
+.card.sky label.field small{color:var(--on-accent);opacity:.8}
+textarea,input[type=text]{font:inherit;font-weight:500;color:var(--ink);background:var(--surface);border:2.5px solid var(--edge);border-radius:14px;padding:12px;width:100%;line-height:1.7}
+textarea{min-height:150px;resize:vertical}
+textarea:focus,input:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.card.sky textarea:focus{outline-color:var(--on-accent)}
+.count{align-self:flex-end;font-size:12px;color:var(--muted);font-weight:500}
+
+.score{display:flex;flex-direction:column;align-items:center;gap:4px}
+.score output{font-family:var(--display);font-size:60px;line-height:1.1;color:var(--coral)}
+.score output small{font-size:22px;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--coral);height:36px}
+.scale{display:flex;justify-content:space-between;width:100%;font-size:12px;color:var(--muted);font-weight:700}
+
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{flex:1 1 0;min-width:120px;border:2.5px solid var(--edge);border-radius:16px;padding:12px 14px;font-weight:800;font-size:16px;background:var(--surface);color:var(--ink);box-shadow:4px 4px 0 var(--edge);cursor:pointer;text-align:center}
+.btn.primary{background:var(--coral);color:#fff}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--edge)}
+.btn[disabled]{opacity:.45;box-shadow:none;cursor:default;transform:none}
+.link{background:none;border:0;padding:4px 0;font-weight:800;font-size:14px;color:inherit;opacity:.75;text-decoration:underline;cursor:pointer;align-self:flex-start}
+.note{font-weight:700;font-size:14px}
+.error{background:var(--surface);border:2.5px solid var(--coral);border-radius:14px;padding:10px 12px;font-weight:700;font-size:14px;color:var(--coral)}
+
+.list{display:flex;flex-direction:column}
+.item{display:flex;flex-direction:column;gap:4px;padding:14px 0;border-top:2px dashed var(--line)}
+.item:first-child{border-top:0;padding-top:0}
+.item:last-child{padding-bottom:0}
+.year{font-family:var(--display);font-size:18px;color:var(--coral)}
+.sealed{display:flex;align-items:center;gap:10px;font-weight:800;flex-wrap:wrap}
+.sealed b{font-family:var(--display);font-weight:400;font-size:26px}
+.loading{text-align:center;color:var(--muted);font-weight:700;padding:48px 0}
+@media (prefers-reduced-motion:reduce){.btn:active{transform:none}html{scroll-behavior:auto}}
+
+/* ── みんなの傾向 ── */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats.two{grid-template-columns:repeat(2,1fr);border-top:2px dashed var(--line);padding-top:12px}
+.stat{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.stat b{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.25}
+.stat b small{font-size:14px;margin-left:1px}
+.stat span{font-size:12px;font-weight:700;color:var(--muted);line-height:1.4}
+.hero{font-family:var(--display);font-size:52px;line-height:1.1}
+.hero small{font-size:17px;margin-left:6px}
+.readout{display:flex;align-items:baseline;gap:8px}
+.readout b{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.2}
+.readout span{font-size:13px;font-weight:700;color:var(--muted)}
+svg.chart{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.chart text{font-family:var(--body);font-size:10px;font-weight:700;fill:var(--muted)}
+.chart text.val{fill:var(--ink);font-size:12px;font-weight:800}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .bar{fill:var(--coral)}
+.chart .bar.on{fill:var(--ink)}
+.chart .line{fill:none;stroke:var(--coral);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .area{fill:var(--coral);opacity:.1}
+.chart .dot{fill:var(--coral);stroke:var(--surface);stroke-width:2}
+.chart .dot.on{fill:var(--ink)}
+.chart .hit{fill:transparent;cursor:pointer;outline:none}
+.chart .hit:focus-visible{stroke:var(--sky);stroke-width:2}
+details.table summary{font-size:13px;font-weight:800;color:var(--muted);cursor:pointer}
+details.table table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums}
+details.table th,details.table td{padding:4px 6px;border-bottom:1px solid var(--line);font-weight:500;text-align:left}
+details.table td{text-align:right;font-weight:700}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:2px solid var(--edge);border-radius:999px;background:var(--surface);color:var(--ink);padding:3px 9px;font-size:12px;white-space:nowrap;font-weight:800;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.meters{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 10px;align-items:center}
+.meters li{display:contents}
+.meters .name{font-size:14px;font-weight:800;white-space:nowrap}
+.meters .track{display:block;height:14px;border-left:1px solid var(--line)}
+.meters .fill{display:block;height:14px;background:var(--coral);border-radius:0 4px 4px 0;transition:width .35s ease}
+.meters .num{font-size:14px;font-weight:800;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.meters .num.none{font-size:11px;font-weight:500;color:var(--muted)}
+.card.sun .meters .fill{background:var(--on-accent)}
+.card.sun .meters .track{border-left-color:var(--on-accent)}
+.rank{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+.rank li{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;font-weight:700;border-bottom:1px solid var(--line);padding-bottom:4px;min-width:0}
+.rank li b{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.src{font-size:12px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
+.src a{color:inherit;font-weight:700}
+.card.sun .src{color:var(--on-accent);opacity:.8}
+/* ── 目標の雑学 ── */
+.try{font-size:14px;font-weight:700;border-left:4px solid var(--coral);padding-left:10px}
+.try b{display:block;font-size:12px;font-weight:800;color:var(--muted)}
+.card.sun .try{border-left-color:var(--on-accent)}
+.card.sun .try b{color:var(--on-accent);opacity:.75}
+@media (prefers-reduced-motion:reduce){.meters .fill{transition:none}}
