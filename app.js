@@ -116,6 +116,7 @@
     return h('div', { class: 'card' },
       h('h2', { text: 'まずは合言葉を送ってね' }),
       h('p', { text: '律から届いた6けたの合言葉を、「みんなの目標」のトークに送ると使えるようになるよ。' }),
+      h('p', { class: 'muted', text: 'まだ届いていない人は、律から個別に連絡するので、少し待っててね。' }),
       h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', text: 'トークに戻る', onclick: closeWindow })));
   }
   function soon(title, text) {
