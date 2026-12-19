@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>みんなの目標</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap">
+<style>
+/* 机に貼ったステッカー帳。太い縁とずらした影のカードを、縦一列に並べる */
+:root{
+  --bg:#E8F4EC; --surface:#FFFFFF; --ink:#16241C; --muted:#4D5E54; --line:#C9DCD0;
+  --coral:#FF5A4E; --sun:#FFD23F; --sky:#5BB8F0; --edge:#16241C; --on-accent:#16241C; --dot:rgba(22,36,28,.35);
+  --display:"Dela Gothic One","Hiragino Sans","Yu Gothic",sans-serif;
+  --body:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#101A14; --surface:#1A2720; --ink:#ECF5EF; --muted:#A6B7AC; --line:#2C3D34;
+  --coral:#FF6F64; --sun:#F5C93A; --sky:#6CC3F5; --edge:#ECF5EF; --dot:rgba(236,245,239,.22); color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background-color:var(--bg);background-image:radial-gradient(var(--dot) .8px,transparent .8px);background-size:22px 22px;
+  color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%;
+  padding:env(safe-area-inset-top,0) max(16px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+p{margin:0}
+button{font:inherit;color:inherit}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px}
+.tag{background:var(--ink);color:var(--bg);font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px;letter-spacing:.08em}
+.who{font-size:13px;font-weight:700;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tabs button{border:2px solid var(--edge);background:var(--surface);border-radius:12px;padding:7px 2px;font-size:12px;font-weight:800;line-height:1.3;cursor:pointer}
+.tabs button[aria-current="page"]{background:var(--ink);color:var(--bg)}
+
+h1{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.35;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:400;font-size:19px;line-height:1.4;margin:0}
+.lead{color:var(--muted);font-weight:500;font-size:15px}
+.card{background:var(--surface);border:2.5px solid var(--edge);border-radius:20px;padding:18px;box-shadow:5px 5px 0 var(--edge);display:flex;flex-direction:column;gap:12px;min-width:0}
+.card.sun{background:var(--sun);color:var(--on-accent)}
+.card.sky{background:var(--sky);color:var(--on-accent)}
+.label{font-size:13px;font-weight:800;color:var(--coral);letter-spacing:.04em}
+.card.sun .label,.card.sky .label{color:var(--on-accent);opacity:.75}
+.words{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:500}
+.muted{color:var(--muted);font-size:14px}
+.card.sun .muted,.card.sky .muted{color:var(--on-accent);opacity:.8}
+.chip{align-self:flex-start;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;padding:3px 12px;border-radius:999px;overflow-wrap:anywhere}
+
+.progress{display:flex;gap:6px;align-items:center}
+.progress i{flex:1;height:8px;border-radius:99px;border:2px solid var(--edge);background:var(--surface)}
+.progress i.on{background:var(--coral)}
+.progress span{font-family:var(--display);font-size:14px;margin-left:4px}
+
+label.field{display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:15px}
+label.field small{font-weight:500;color:var(--muted);font-size:13px}
+textarea,input[type=text]{font:inherit;font-weight:500;color:var(--ink);background:var(--surface);border:2.5px solid var(--edge);border-radius:14px;padding:12px;width:100%;line-height:1.7}
+textarea{min-height:168px;resize:vertical}
+textarea:focus,input:focus,button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.count{align-self:flex-end;font-size:12px;color:var(--muted);font-weight:500}
+
+.score{display:flex;flex-direction:column;align-items:center;gap:4px}
+.score output{font-family:var(--display);font-size:64px;line-height:1.1;color:var(--coral)}
+.score output small{font-size:22px;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--coral);height:36px}
+.scale{display:flex;justify-content:space-between;width:100%;font-size:12px;color:var(--muted);font-weight:700}
+
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 0;min-width:120px;border:2.5px solid var(--edge);border-radius:16px;padding:13px 14px;font-weight:800;font-size:16px;background:var(--surface);box-shadow:4px 4px 0 var(--edge);cursor:pointer;text-align:center}
+.btn.primary{background:var(--coral);color:#fff}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--edge)}
+.btn[disabled]{opacity:.45;box-shadow:none;cursor:default;transform:none}
+.link{background:none;border:0;padding:4px 0;font-weight:800;font-size:14px;color:var(--muted);text-decoration:underline;cursor:pointer;align-self:flex-start}
+.error{background:var(--surface);border:2.5px solid var(--coral);border-radius:14px;padding:10px 12px;font-weight:700;font-size:14px;color:var(--coral)}
+
+.list{display:flex;flex-direction:column}
+.item{display:flex;flex-direction:column;gap:4px;padding:14px 0;border-top:2px dashed var(--line)}
+.item:first-child{border-top:0;padding-top:0}
+.item:last-child{padding-bottom:0}
+.item .head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.year{font-family:var(--display);font-size:18px;color:var(--coral)}
+.sealed{display:flex;align-items:center;gap:10px;font-weight:800}
+.sealed b{font-family:var(--display);font-weight:400;font-size:26px;color:var(--coral)}
+.card.sky .sealed b{color:var(--on-accent)}
+.loading{text-align:center;color:var(--muted);font-weight:700;padding:48px 0}
+@media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><span class="tag">みんなの目標</span><span class="who" id="who"></span></header>
+  <nav class="tabs" id="tabs" aria-label="メニュー" hidden>
+    <button type="button" data-view="answer">振り返りと<br>来年の目標</button>
+    <button type="button" data-view="mine">わたしの<br>目標</button>
+    <button type="button" data-view="trend">みんなの<br>傾向</button>
+    <button type="button" data-view="trivia">目標の<br>雑学</button>
+  </nav>
+  <main id="app" class="wrap"><p class="loading">読み込み中…</p></main>
+</div>
+
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script src="config.js"></script>
+<script>
+(function () {
+  'use strict';
+  var CONFIG = window.MINNA_CONFIG || {};
+  var app = document.getElementById('app');
+  var S = { data: null, view: 'answer', step: null, draft: null, busy: false, error: '', recapsule: false, done: false, editing: false };
+  var LIMIT = { theme: 40, text: 8000 };
+
+  // ── 小さな道具 ──
+  function h(tag, attrs) {
+    var el = document.createElement(tag);
+    for (var k in (attrs || {})) {
+      var v = attrs[k];
+      if (v == null || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k === 'text') el.textContent = v;
+      else if (k.indexOf('on') === 0) el.addEventListener(k.slice(2), v);
+      else if (v === true) el.setAttribute(k, '');
+      else el.setAttribute(k, v);
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c == null || c === false) continue;
+      el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    }
+    return el;
+  }
+  function show() {
+    var nodes = Array.prototype.filter.call(arguments, function (n) { return n != null && n !== false; });
+    app.replaceChildren.apply(app, nodes);
+    window.scrollTo(0, 0);
+  }
+  function param(name) {
+    var q = new URLSearchParams(location.search);
+    if (q.get(name)) return q.get(name);
+    var state = q.get('liff.state'); // LINEから開いた直後は、ここに元のクエリが入っている
+    return state ? new URLSearchParams(state.replace(/^[^?]*\?/, '')).get(name) : null;
+  }
+
+  async function api(action, data) {
+    var res = await fetch(CONFIG.apiUrl, { method: 'POST', body: JSON.stringify({ action: action, token: liff.getAccessToken(), data: data || {} }) });
+    var json = await res.json();
+    if (!json.ok) { var err = new Error(json.message || '通信に失敗しました'); err.code = json.error; throw err; }
+    return json;
+  }
+
+  // ── 起動 ──
+  async function boot() {
+    if (!CONFIG.liffId || CONFIG.liffId.indexOf('ここに') === 0 || !CONFIG.apiUrl || CONFIG.apiUrl.indexOf('ここに') === 0) {
+      return fatal('設定がまだ入っていません（config.js の liffId と apiUrl）。');
+    }
+    try { await liff.init({ liffId: CONFIG.liffId }); } catch (e) { return fatal('LINEとの接続に失敗しました。LINEアプリから開き直してください。'); }
+    if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
+    var v = param('view');
+    if (['answer', 'mine', 'trend', 'trivia'].indexOf(v) >= 0) S.view = v;
+    try { setData(await api('init')); } catch (e) {
+      if (e.code === 'auth' && !sessionStorage.getItem('minna-relogin')) { // ログインが切れていたら、一度だけ入り直す
+        try { sessionStorage.setItem('minna-relogin', '1'); } catch (x) {}
+        liff.logout(); liff.login({ redirectUri: location.href }); return;
+      }
+      return fatal(e.code === 'auth' ? 'LINEのログインを確認できませんでした。LINEアプリから開き直してください。' : '読み込みに失敗しました。少し待ってから開き直してください。');
+    }
+    document.getElementById('tabs').hidden = false;
+    render();
+  }
+  function fatal(message) { show(h('div', { class: 'card' }, h('h2', { text: 'うまく開けませんでした' }), h('p', { text: message }))); }
+
+  function setData(d) {
+    S.data = d;
+    document.getElementById('who').textContent = d.linked ? d.name : '';
+    if (!d.linked) return;
+    var a = d.answer;
+    S.draft = { score: a.score, review: a.review || '', goal: a.goal || '', theme: a.theme || '', capsule: '' };
+  }
+  function steps() { return S.data.hasPast ? ['score', 'review', 'goal', 'capsule'] : ['goal', 'capsule']; }
+
+  document.getElementById('tabs').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-view]');
+    if (!b || S.busy) return;
+    S.view = b.dataset.view; S.step = null; S.done = false; S.error = ''; S.recapsule = false; S.editing = false;
+    render();
+  });
+
+  function render() {
+    document.querySelectorAll('#tabs button').forEach(function (b) {
+      if (b.dataset.view === S.view) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    if (!S.data.linked) return show(unlinked());
+    if (S.view === 'mine') return show.apply(null, mine());
+    if (S.view === 'trend') return show(soon('みんなの傾向', 'みんながどんな目標を立てているかを、名前を出さずにまとめるよ。'));
+    if (S.view === 'trivia') return show(soon('目標の雑学', '目標についての研究の結論を、1枚ずつ紹介するよ。'));
+    return show.apply(null, answer());
+  }
+
+  function unlinked() {
+    return h('div', { class: 'card' },
+      h('h2', { text: 'まずは合言葉を送ってね' }),
+      h('p', { text: '律から届いた6けたの合言葉を、「みんなの目標」のトークに送ると使えるようになるよ。' }),
+      h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', text: 'トークに戻る', onclick: closeWindow })));
+  }
+  function soon(title, text) {
+    return h('div', { class: 'card' }, h('h2', { text: title }), h('p', { text: text }), h('p', { class: 'muted', text: 'ここは準備中。もう少し待っててね。' }));
+  }
+  function closeWindow() { try { liff.closeWindow(); } catch (e) { history.back(); } }
+
+  // ── 振り返りと来年の目標 ──
+  function answer() {
+    var d = S.data, y = d.years;
+    if (S.done) return [h('div', { class: 'card sun' },
+      h('h1', { text: 'ありがとう！' }),
+      h('p', { text: y.next + '年の目標、たしかに受け取ったよ。これまでの目標（年表）も見られるようになったよ。' }),
+      h('div', { class: 'row' },
+        h('button', { class: 'btn', type: 'button', text: '年表を見る', onclick: function () { S.view = 'mine'; S.done = false; render(); } }),
+        h('button', { class: 'btn', type: 'button', text: 'トークに戻る', onclick: closeWindow })))];
+    if (d.answered && S.step === null) return summary();
+    if (S.step === null) S.step = 0;
+
+    var list = steps(), key = list[S.step], n = list.length;
+    var body = key === 'score' ? pageScore() : key === 'review' ? pageReview() : key === 'goal' ? pageGoal() : pageCapsule();
+    if (S.editing) return body; // 書き直しのときは、何段目かの表示を出さない
+    var bar = h('div', { class: 'progress', 'aria-label': (S.step + 1) + '／' + n });
+    list.forEach(function (_, i) { bar.appendChild(h('i', { class: i <= S.step ? 'on' : '' })); });
+    bar.appendChild(h('span', { text: (S.step + 1) + '/' + n }));
+    return [bar].concat(body);
+  }
+
+  function nav(canNext, nextLabel) {
+    var last = S.step === steps().length - 1;
+    return [
+      S.error ? h('p', { class: 'error', role: 'alert', text: S.error }) : null,
+      h('div', { class: 'row' },
+        S.editing ? h('button', { class: 'btn', type: 'button', text: 'やめる', disabled: S.busy, onclick: function () { setData(S.data); S.step = null; S.editing = false; S.recapsule = false; S.error = ''; render(); } })
+          : S.step > 0 ? h('button', { class: 'btn', type: 'button', text: '戻る', disabled: S.busy, onclick: function () { S.step--; S.error = ''; render(); } }) : null,
+        h('button', { class: 'btn primary', id: 'next', type: 'button', text: S.busy ? '保存中…' : (S.editing ? '保存する' : (nextLabel || (last ? '完了' : '次へ'))), disabled: S.busy || !canNext, onclick: next })),
+    ];
+  }
+
+  function pageScore() {
+    var d = S.data, y = d.years, dr = S.draft;
+    var out = h('output', { for: 'score' });
+    function paint() { out.replaceChildren(dr.score == null ? '–' : String(dr.score), h('small', { text: '点' })); }
+    var range = h('input', { type: 'range', id: 'score', min: '0', max: '100', step: '5', value: String(dr.score == null ? 50 : dr.score), 'aria-label': y.target + '年の自己採点',
+      oninput: function () { dr.score = Number(range.value); paint(); } });
+    paint();
+    return [
+      h('h1', { text: y.target + '年を振り返ろう' }),
+      h('div', { class: 'card' }, h('span', { class: 'label', text: y.target + '年のはじめ、こう言ってました' }), h('p', { class: 'words', text: d.past.goal })),
+      h('div', { class: 'card' },
+        h('h2', { text: '100点満点で、何点だった？' }),
+        h('div', { class: 'score' }, out, range, h('div', { class: 'scale' }, h('span', { text: '0' }), h('span', { text: '50' }), h('span', { text: '100' }))),
+        h('button', { class: 'link', type: 'button', text: '採点しない', onclick: function () { dr.score = null; paint(); } })),
+    ].concat(nav(true));
+  }
+
+  function pageReview() {
+    var dr = S.draft;
+    var ta = h('textarea', { id: 'review', maxlength: String(LIMIT.text), placeholder: 'できたこと、できなかったこと、なんでも', oninput: function () { dr.review = ta.value; } });
+    ta.value = dr.review;
+    return [
+      h('h1', { text: 'ひとこと振り返り' }),
+      h('div', { class: 'card' }, h('label', { class: 'field' }, h('span', { text: S.data.years.target + '年はどんな1年だった？' }), h('small', { text: '書かなくてもOK' }), ta)),
+    ].concat(nav(true));
+  }
+
+  function pageGoal() {
+    var y = S.data.years, dr = S.draft;
+    var count = h('span', { class: 'count' });
+    function paint() { count.textContent = dr.theme.length + '/' + LIMIT.theme; var b = document.getElementById('next'); if (b && !S.busy) b.disabled = !dr.goal.trim(); }
+    var ta = h('textarea', { id: 'goal', maxlength: String(LIMIT.text), placeholder: 'いくつでも、どんな書き方でもOK', oninput: function () { dr.goal = ta.value; paint(); } });
+    ta.value = dr.goal;
+    var th = h('input', { type: 'text', id: 'theme', maxlength: String(LIMIT.theme), placeholder: '例：攻める／整える／とにかく健康', oninput: function () { dr.theme = th.value; paint(); } });
+    th.value = dr.theme;
+    var nodes = [
+      h('h1', { text: y.next + '年の目標' }),
+      h('div', { class: 'card' },
+        h('label', { class: 'field' }, h('span', { text: y.next + '年の目標を教えてね' }), ta),
+        h('label', { class: 'field' }, h('span', { text: y.next + '年のテーマ' }), h('small', { text: 'どんな年にしたいかをひとことで。書かなくてもOK' }), th),
+        count),
+    ].concat(nav(!!dr.goal.trim()));
+    paint();
+    return nodes;
+  }
+
+  function pageCapsule() {
+    var d = S.data, y = d.years, dr = S.draft, inner;
+    if (d.capsule.saved && !S.recapsule) {
+      inner = [
+        h('div', { class: 'sealed' }, h('b', { text: '封印中' }), h('span', { text: y.open + '年の元日に開封' })),
+        h('p', { class: 'muted', text: '預かった中身は、開封の日まで自分でも見られないよ。' }),
+        h('button', { class: 'link', type: 'button', text: '入れ直す', onclick: function () { S.recapsule = true; render(); } }),
+      ];
+    } else {
+      var ta = h('textarea', { id: 'capsule', maxlength: String(LIMIT.text), placeholder: y.open + '年の自分へ', oninput: function () { dr.capsule = ta.value; } });
+      ta.value = dr.capsule;
+      inner = [h('label', { class: 'field' }, h('span', { text: d.capsuleYears + '年後の自分は、どうなっていたい？' }),
+        h('small', { text: (d.capsule.saved ? '送ると、前に預けた中身と入れ替わるよ。' : '書かなくてもOK。') + '書いたものは封印して、' + y.open + '年の元日に届けるね。' }), ta)];
+    }
+    return [
+      h('h1', { text: 'タイムカプセル' }),
+      h('div', { class: 'card sky' }, inner[0], inner[1], inner[2]),
+    ].concat(nav(true));
+  }
+
+  async function next() {
+    if (S.busy) return;
+    var list = steps(), key = list[S.step], dr = S.draft, send = {};
+    if (key === 'score') send.score = dr.score;
+    if (key === 'review') send.review = dr.review;
+    if (key === 'goal') { send.goal = dr.goal; send.theme = dr.theme; }
+    if (key === 'capsule' && dr.capsule.trim()) send.capsule = dr.capsule;
+    S.busy = true; S.error = ''; render();
+    try {
+      var keep = { score: dr.score, review: dr.review, goal: dr.goal, theme: dr.theme };
+      var res = Object.keys(send).length ? await api('save', send) : null;
+      if (res) { setData(res); Object.assign(S.draft, keep); if (key === 'capsule') S.recapsule = false; }
+      S.busy = false;
+      if (S.editing) { S.editing = false; S.step = null; }          // 書き直しは、保存したら一覧へ戻る
+      else if (S.step < list.length - 1) S.step++;
+      else { S.step = null; S.done = true; }
+    } catch (e) {
+      S.busy = false;
+      S.error = e.code === 'auth' ? 'ログインが切れました。画面を開き直してください。' : (e.message || '保存できませんでした。もう一度押してください。');
+    }
+    render();
+  }
+
+  function summary() {
+    var d = S.data, y = d.years, a = d.answer, list = steps();
+    function row(label, value, stepKey) {
+      return h('div', { class: 'item' },
+        h('div', { class: 'head' }, h('span', { class: 'label', text: label }),
+          h('button', { class: 'link', type: 'button', text: value ? '直す' : '書く', onclick: function () { S.step = list.indexOf(stepKey); S.editing = true; render(); } })),
+        h('p', { class: value ? 'words' : 'muted', text: value || '（まだ）' }));
+    }
+    var rows = h('div', { class: 'list' });
+    if (d.hasPast) {
+      rows.appendChild(row(y.target + '年の自己採点', a.score == null ? '' : a.score + '点', 'score'));
+      rows.appendChild(row('ひとこと振り返り', a.review, 'review'));
+    }
+    rows.appendChild(row(y.next + '年の目標', a.goal, 'goal'));
+    rows.appendChild(row(y.next + '年のテーマ', a.theme, 'goal'));
+    rows.appendChild(row('タイムカプセル', d.capsule.saved ? '封印中（' + y.open + '年の元日に開封）' : '', 'capsule'));
+    return [
+      h('h1', { text: d.name + 'の回答' }),
+      h('p', { class: 'lead', text: '直したいところは「直す」から書き換えられるよ。' }),
+      h('div', { class: 'card' }, rows),
+    ];
+  }
+
+  // ── わたしの目標 ──
+  function mine() {
+    var d = S.data, y = d.years, nodes = [h('h1', { text: 'わたしの目標' })];
+    var toAnswer = function () { S.view = 'answer'; S.step = null; render(); };
+
+    if (!d.answered) {
+      if (d.latest) nodes.push(h('div', { class: 'card' }, h('span', { class: 'label', text: d.latest.year + '年の目標' }), h('p', { class: 'words', text: d.latest.goal })));
+      else nodes.push(h('div', { class: 'card' }, h('p', { text: 'まだ目標の記録がないみたい。今年から一緒に始めよう！' })));
+      nodes.push(h('div', { class: 'card sun' },
+        h('h2', { text: d.historyCount > 1 ? 'これまでの目標（' + d.historyCount + '年分）' : 'これまでの目標' }),
+        h('p', { text: y.next + '年の目標を書くと、年表が開くよ。' }),
+        h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', text: y.next + '年の目標を書く', onclick: toAnswer }))));
+      return nodes;
+    }
+
+    nodes.push(h('div', { class: 'card' },
+      h('span', { class: 'label', text: y.next + '年の目標' }),
+      d.answer.theme ? h('span', { class: 'chip', text: 'テーマ：' + d.answer.theme }) : null,
+      h('p', { class: 'words', text: d.answer.goal }),
+      h('button', { class: 'link', type: 'button', text: '書き直す', onclick: toAnswer })));
+
+    if (d.capsule.opened) nodes.push(h('div', { class: 'card sky' }, h('h2', { text: 'タイムカプセルが開いたよ' }), h('p', { class: 'words', text: d.capsule.text })));
+    else if (d.capsule.saved) nodes.push(h('div', { class: 'card sky' },
+      h('span', { class: 'label', text: 'タイムカプセル' }),
+      h('div', { class: 'sealed' }, h('b', { text: 'あと' + d.capsule.daysLeft + '日' }), h('span', { text: y.open + '年の元日に開封' }))));
+
+    if (d.history && d.history.length) {
+      var list = h('div', { class: 'list' });
+      d.history.slice().reverse().forEach(function (g) {
+        list.appendChild(h('div', { class: 'item' }, h('span', { class: 'year', text: g.year + '年' }), h('p', { class: 'words', text: g.goal })));
+      });
+      nodes.push(h('h2', { text: 'これまでの目標' }), h('div', { class: 'card' }, list));
+    }
+    return nodes;
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
